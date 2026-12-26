@@ -67,7 +67,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Fixed SVG safety sizing so icons never blow up */
     svg {
       display: block;
       flex-shrink: 0;
@@ -78,7 +77,6 @@
       height: 16px;
     }
 
-    /* Main Full-Screen Wrapper */
     .app-container {
       width: 100%;
       min-height: 100vh;
@@ -88,7 +86,6 @@
       gap: 18px;
     }
 
-    /* Glassmorphic Card */
     .glass-card {
       background: linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.62));
       backdrop-filter: blur(18px);
@@ -106,7 +103,6 @@
       border-color: var(--border-strong);
     }
 
-    /* Header */
     .header {
       display: flex;
       flex-direction: column;
@@ -169,7 +165,6 @@
       background: rgba(148, 163, 184, 0.25);
     }
 
-    /* Section Header */
     .section-header {
       display: flex;
       flex-direction: column;
@@ -232,7 +227,6 @@
     .pill-emerald { color: var(--emerald); background: var(--emerald-bg); border-color: var(--emerald-border); }
     .pill-violet { color: var(--violet); background: var(--violet-bg); border-color: var(--violet-border); }
 
-    /* Search Input */
     .search-wrapper {
       position: relative;
       width: 100%;
@@ -268,7 +262,6 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
-    /* Responsive Tables */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -338,7 +331,6 @@
     .text-violet { color: var(--violet); font-weight: 600; }
     .text-muted { color: var(--text-muted); }
 
-    /* Charts Grid */
     .charts-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -356,7 +348,6 @@
       height: 250px;
     }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -424,7 +415,6 @@
       margin-top: 6px;
     }
 
-    /* Toast Notifications */
     .toast-container {
       position: fixed;
       bottom: 20px;
@@ -461,12 +451,10 @@
       transform: translateY(0);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
 
-    /* Tablet & Up */
     @media (min-width: 640px) {
       .app-container {
         padding: 24px;
@@ -501,7 +489,6 @@
       }
     }
 
-    /* Laptop & Desktop */
     @media (min-width: 1024px) {
       .app-container {
         padding: 28px 36px;
@@ -528,7 +515,6 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <main class="app-container">
-    <!-- Modern Header -->
     <header class="glass-card header">
       <div>
         <p id="greetingLabel" class="greeting">Good morning, Prof</p>
@@ -552,7 +538,6 @@
       </div>
     </header>
 
-    <!-- 1. Expenses Log (First) -->
     <section class="glass-card">
       <div class="section-header">
         <div class="section-title-group">
@@ -583,7 +568,6 @@
       </div>
     </section>
 
-    <!-- Charts: Daily, Weekly & Monthly -->
     <section class="charts-grid">
       <div class="glass-card chart-card">
         <div class="section-row">
@@ -606,7 +590,6 @@
       </div>
     </section>
 
-    <!-- 2. Daily Totals Table -->
     <section class="glass-card">
       <div class="section-row">
         <div class="section-title-group">
@@ -630,7 +613,6 @@
       </div>
     </section>
 
-    <!-- 3. Weekly Totals Table -->
     <section class="glass-card">
       <div class="section-row">
         <div class="section-title-group">
@@ -654,7 +636,6 @@
       </div>
     </section>
 
-    <!-- 4. Monthly Totals Table -->
     <section class="glass-card">
       <div class="section-row">
         <div class="section-title-group">
@@ -678,7 +659,6 @@
       </div>
     </section>
 
-    <!-- 5. Yearly Totals Table -->
     <section class="glass-card">
       <div class="section-row">
         <div class="section-title-group">
@@ -706,7 +686,6 @@
       </div>
     </section>
 
-    <!-- Year Total KPI Cards (Bottom Summary) -->
     <section class="kpi-grid">
       <div class="glass-card kpi-card kpi-sky">
         <div class="kpi-top">
@@ -793,14 +772,27 @@
       }, 3200);
     };
 
-    const pickAmount = (row, keys) => {
-      if (!row || typeof row !== 'object') return 0;
+    const normalizeKey = (k) => String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    const pickValue = (row, keys, fallback = '') => {
+      if (!row || typeof row !== 'object') return fallback;
+      const normalizedMap = {};
+      Object.keys(row).forEach((k) => {
+        normalizedMap[normalizeKey(k)] = row[k];
+      });
       for (const k of keys) {
-        if (row[k] !== undefined && row[k] !== null && row[k] !== '') {
-          const cleaned = String(row[k]).replace(/[₦,\s]/g, '');
-          const parsed = Number(cleaned);
-          return Number.isFinite(parsed) ? parsed : 0;
-        }
+        const val = row[k] !== undefined ? row[k] : normalizedMap[normalizeKey(k)];
+        if (val !== undefined && val !== null && val !== '') return val;
+      }
+      return fallback;
+    };
+
+    const pickAmount = (row, keys) => {
+      const val = pickValue(row, keys, null);
+      if (val !== null) {
+        const cleaned = String(val).replace(/[₦,\s]/g, '');
+        const parsed = Number(cleaned);
+        if (Number.isFinite(parsed)) return parsed;
       }
       return 0;
     };
@@ -827,11 +819,11 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap font-mono text-muted">${escapeHtml(r.DATE)}</td>
-          <td class="nowrap">${escapeHtml(r.DAY)}</td>
-          <td class="fw-600">${escapeHtml(r.ITEM)}</td>
-          <td class="nowrap font-mono text-emerald">${fmtNaira(pickAmount(r, ['AMOUNT (₦)', 'AMOUNT']))}</td>
-          <td class="text-muted">${escapeHtml(r.NOTE)}</td>
+          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['DATE']))}</td>
+          <td class="nowrap">${escapeHtml(pickValue(r, ['DAY']))}</td>
+          <td class="fw-600">${escapeHtml(pickValue(r, ['ITEM']))}</td>
+          <td class="nowrap font-mono text-emerald">${fmtNaira(pickAmount(r, ['AMOUNT (₦)', 'AMOUNT', 'SPENT']))}</td>
+          <td class="text-muted">${escapeHtml(pickValue(r, ['NOTE']))}</td>
         </tr>
       `).join('');
     }
@@ -844,10 +836,10 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap font-mono text-muted">${escapeHtml(r.DATE)}</td>
-          <td class="nowrap">${escapeHtml(r.DAY)}</td>
-          <td class="font-mono">${escapeHtml(r['ITEMS COUNT'] ?? r['TOTAL ITEMS'] ?? 0)}</td>
-          <td class="nowrap font-mono text-sky">${fmtNaira(pickAmount(r, ['Daily_Spent (₦)', 'TOTAL SPENT']))}</td>
+          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['DATE']))}</td>
+          <td class="nowrap">${escapeHtml(pickValue(r, ['DAY']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-sky">${fmtNaira(pickAmount(r, ['Daily_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -860,10 +852,10 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap font-mono text-muted">${escapeHtml(r['WEEK START'])}</td>
-          <td class="nowrap font-mono text-muted">${escapeHtml(r['WEEK END'])}</td>
-          <td class="font-mono">${escapeHtml(r['ITEMS COUNT'] ?? r['TOTAL ITEMS'] ?? 0)}</td>
-          <td class="nowrap font-mono text-amber">${fmtNaira(pickAmount(r, ['Weekly_Spent (₦)', 'TOTAL SPENT']))}</td>
+          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['WEEK START']))}</td>
+          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['WEEK END']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-amber">${fmtNaira(pickAmount(r, ['Weekly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -876,10 +868,10 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap fw-600">${escapeHtml(r.MONTH)}</td>
-          <td class="font-mono">${escapeHtml(r.DAYS ?? 0)}</td>
-          <td class="font-mono">${escapeHtml(r['ITEMS COUNT'] ?? r['TOTAL ITEMS'] ?? 0)}</td>
-          <td class="nowrap font-mono text-emerald">${fmtNaira(pickAmount(r, ['Monthly_Spent (₦)', 'TOTAL SPENT']))}</td>
+          <td class="nowrap fw-600">${escapeHtml(pickValue(r, ['MONTH']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['DAYS'], 0))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-emerald">${fmtNaira(pickAmount(r, ['Monthly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -892,14 +884,14 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap font-mono fw-600">${escapeHtml(r.YEAR)}</td>
-          <td class="font-mono">${escapeHtml(r['TOTAL DAYS'] ?? 0)}</td>
-          <td class="font-mono">${escapeHtml(r['TOTAL WEEKS'] ?? 0)}</td>
-          <td class="font-mono">${escapeHtml(r['TOTAL MONTHS'] ?? 0)}</td>
-          <td class="nowrap">${escapeHtml(r['MONTH START'] ?? '—')}</td>
-          <td class="nowrap">${escapeHtml(r['MONTH END'] ?? '—')}</td>
-          <td class="font-mono">${escapeHtml(r['TOTAL ITEMS'] ?? 0)}</td>
-          <td class="nowrap font-mono text-violet">${fmtNaira(pickAmount(r, ['Year_Spent (₦)', 'TOTAL SPENT']))}</td>
+          <td class="nowrap font-mono fw-600">${escapeHtml(pickValue(r, ['YEAR']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['TOTAL DAYS'], 0))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['TOTAL WEEKS'], 0))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['TOTAL MONTHS'], 0))}</td>
+          <td class="nowrap">${escapeHtml(pickValue(r, ['MONTH START'], '—'))}</td>
+          <td class="nowrap">${escapeHtml(pickValue(r, ['MONTH END'], '—'))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-violet">${fmtNaira(pickAmount(r, ['Year_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -945,17 +937,23 @@
     function renderDashboard(data) {
       const safeData = data || initialData;
       const yt = (safeData.yearTotal && safeData.yearTotal[0]) || {};
-      const yearSpent = pickAmount(yt, ['Year_Spent (₦)', 'TOTAL SPENT']);
+      const yearSpent = pickAmount(yt, ['Year_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']);
       const currentYear = new Date().getFullYear();
 
-      document.getElementById('kpiSpent').textContent = fmtNaira(yearSpent);
-      document.getElementById('kpiYear').textContent = `Year ${yt.YEAR || currentYear}`;
-      document.getElementById('kpiItems').textContent = yt['TOTAL ITEMS'] ?? 0;
-      document.getElementById('kpiDays').textContent = `${yt['TOTAL DAYS'] ?? 0} unique days`;
-      document.getElementById('kpiSpan').textContent = `${yt['TOTAL WEEKS'] ?? 0}w / ${yt['TOTAL MONTHS'] ?? 0}m`;
+      const yearVal = pickValue(yt, ['YEAR'], currentYear);
+      const totalItems = pickValue(yt, ['TOTAL ITEMS'], 0);
+      const totalDays = pickValue(yt, ['TOTAL DAYS'], 0);
+      const totalWeeks = pickValue(yt, ['TOTAL WEEKS'], 0);
+      const totalMonths = pickValue(yt, ['TOTAL MONTHS'], 0);
 
-      const startMonth = (yt['MONTH START'] || '').slice(0, 3);
-      const endMonth = (yt['MONTH END'] || '').slice(0, 3);
+      document.getElementById('kpiSpent').textContent = fmtNaira(yearSpent);
+      document.getElementById('kpiYear').textContent = `Year ${yearVal}`;
+      document.getElementById('kpiItems').textContent = totalItems;
+      document.getElementById('kpiDays').textContent = `${totalDays} unique days`;
+      document.getElementById('kpiSpan').textContent = `${totalWeeks}w / ${totalMonths}m`;
+
+      const startMonth = String(pickValue(yt, ['MONTH START'], '')).slice(0, 3);
+      const endMonth = String(pickValue(yt, ['MONTH END'], '')).slice(0, 3);
       document.getElementById('kpiRange').textContent = startMonth && endMonth ? `${startMonth} → ${endMonth}` : '—';
 
       currentExpenses = safeData.expenses || [];
@@ -967,11 +965,11 @@
 
       if (typeof Chart === 'undefined') return;
 
-      const dLabels = (safeData.dailyTotals || []).map(r => `${r.DATE} (${(r.DAY || '').slice(0, 3)})`);
-      const dVals = (safeData.dailyTotals || []).map(r => pickAmount(r, ['Daily_Spent (₦)', 'TOTAL SPENT']));
-      const wLabels = (safeData.weeklyTotals || []).map(r => `${r['WEEK START']}–${r['WEEK END']}`);
-      const wVals = (safeData.weeklyTotals || []).map(r => pickAmount(r, ['Weekly_Spent (₦)', 'TOTAL SPENT']));
-      const mTotal = (safeData.monthlyTotals || []).reduce((acc, r) => acc + pickAmount(r, ['Monthly_Spent (₦)', 'TOTAL SPENT']), 0);
+      const dLabels = (safeData.dailyTotals || []).map(r => `${pickValue(r, ['DATE'])} (${String(pickValue(r, ['DAY'])).slice(0, 3)})`);
+      const dVals = (safeData.dailyTotals || []).map(r => pickAmount(r, ['Daily_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']));
+      const wLabels = (safeData.weeklyTotals || []).map(r => `${pickValue(r, ['WEEK START'])}–${pickValue(r, ['WEEK END'])}`);
+      const wVals = (safeData.weeklyTotals || []).map(r => pickAmount(r, ['Weekly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']));
+      const mTotal = (safeData.monthlyTotals || []).reduce((acc, r) => acc + pickAmount(r, ['Monthly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']), 0);
 
       if (dailyChart) dailyChart.destroy();
       if (summaryChart) summaryChart.destroy();
