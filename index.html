@@ -7,35 +7,37 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
-      --bg-base: #020617;
-      --bg-card: rgba(15, 23, 42, 0.78);
-      --bg-card-hover: rgba(23, 33, 56, 0.85);
-      --bg-input: rgba(2, 6, 23, 0.75);
-      --bg-thead: rgba(2, 6, 23, 0.7);
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
+      --bg-base: #060913;
+      --bg-surface: rgba(13, 19, 36, 0.72);
+      --bg-surface-elevated: rgba(19, 28, 52, 0.85);
+      --bg-input: rgba(6, 9, 19, 0.7);
+      --bg-thead: rgba(9, 14, 28, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-hover: rgba(148, 163, 184, 0.26);
       --text-main: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
       --sky: #38bdf8;
-      --sky-bg: rgba(56, 189, 248, 0.12);
-      --sky-border: rgba(56, 189, 248, 0.28);
-      --emerald: #34d399;
-      --emerald-bg: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.28);
-      --amber: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.28);
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.25);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.26);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.25);
       --violet: #a78bfa;
-      --violet-bg: rgba(139, 92, 246, 0.12);
-      --violet-border: rgba(139, 92, 246, 0.28);
-      --rose: #fb7185;
-      --radius-lg: 18px;
+      --violet-soft: rgba(167, 139, 250, 0.12);
+      --violet-border: rgba(167, 139, 250, 0.26);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
     }
@@ -50,13 +52,13 @@
       width: 100%;
       min-height: 100vh;
       overflow-x: hidden;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--text-main);
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.16) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+        radial-gradient(ellipse 80% 50% at 12% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 92% 4%, rgba(139, 92, 246, 0.15), transparent 58%),
+        radial-gradient(ellipse 70% 50% at 50% 105%, rgba(16, 185, 129, 0.1), transparent 60%);
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
@@ -77,65 +79,140 @@
       height: 16px;
     }
 
-    .app-container {
+    .app-shell {
       width: 100%;
-      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .glass-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.62));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    /* Bento / Surface Cards */
+    .surface-card {
+      position: relative;
+      background: var(--bg-surface);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 18px;
       box-shadow:
-        0 12px 32px -12px rgba(0, 0, 0, 0.55),
+        0 20px 40px -24px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .glass-card:hover {
-      border-color: var(--border-strong);
+    .surface-card:hover {
+      border-color: var(--border-hover);
     }
 
-    .header {
+    /* Header */
+    .header-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .header-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(167, 139, 250, 0.45), transparent);
+      pointer-events: none;
+    }
+
+    .header-top {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
     .greeting {
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--sky);
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sync-pill.syncing {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border-color: var(--sky-border);
+    }
+
+    .sync-pill.error {
+      background: rgba(251, 113, 133, 0.14);
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
     }
 
     .title {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      background: linear-gradient(90deg, #ffffff, #e2e8f0, #94a3b8);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 55%, #94a3b8 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .datetime-pill {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 10px 14px;
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(6, 9, 19, 0.72);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 10px 14px;
       font-size: 0.8rem;
@@ -144,32 +221,129 @@
     .dt-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       white-space: nowrap;
     }
 
-    .dt-date {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .dt-time {
-      color: var(--emerald);
-      font-weight: 700;
-    }
+    .dt-date { color: var(--text-secondary); font-weight: 500; }
+    .dt-time { color: var(--emerald-bright); font-weight: 700; }
 
     .dt-divider {
-      display: none;
       width: 1px;
       height: 14px;
-      background: rgba(148, 163, 184, 0.25);
+      background: rgba(148, 163, 184, 0.22);
     }
 
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sky-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.08));
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.97);
+    }
+
+    .spin {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .kpi-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      opacity: 0.9;
+    }
+
+    .kpi-sky::before { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .kpi-violet::before { background: linear-gradient(90deg, #a78bfa, #ec4899); }
+    .kpi-emerald::before { background: linear-gradient(90deg, #34d399, #38bdf8); }
+    .kpi-amber::before { background: linear-gradient(90deg, #fbbf24, #fb7185); }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 44px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .kpi-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-top: 14px;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Section Headers */
     .section-header {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .section-row {
@@ -177,7 +351,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
@@ -193,40 +367,42 @@
       border-radius: 9999px;
       flex-shrink: 0;
     }
-    .dot-sky { background: var(--sky); box-shadow: 0 0 10px rgba(56, 189, 248, 0.85); }
-    .dot-amber { background: var(--amber); box-shadow: 0 0 10px rgba(251, 191, 36, 0.85); }
-    .dot-emerald { background: var(--emerald); box-shadow: 0 0 10px rgba(52, 211, 153, 0.85); }
-    .dot-violet { background: var(--violet); box-shadow: 0 0 10px rgba(167, 139, 250, 0.85); }
+    .dot-sky { background: var(--sky); box-shadow: 0 0 12px rgba(56, 189, 248, 0.9); }
+    .dot-amber { background: var(--amber-bright); box-shadow: 0 0 12px rgba(251, 191, 36, 0.85); }
+    .dot-emerald { background: var(--emerald-bright); box-shadow: 0 0 12px rgba(52, 211, 153, 0.85); }
+    .dot-violet { background: var(--violet); box-shadow: 0 0 12px rgba(167, 139, 250, 0.85); }
 
     .section-title {
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--text-main);
     }
 
     .count-badge {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 9999px;
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(30, 41, 59, 0.85);
       color: var(--text-secondary);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid var(--border-subtle);
     }
 
     .pill-badge {
       font-size: 0.72rem;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: var(--radius-sm);
+      border-radius: 9999px;
       border: 1px solid transparent;
       white-space: nowrap;
     }
-    .pill-sky { color: var(--sky); background: var(--sky-bg); border-color: var(--sky-border); }
-    .pill-amber { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-border); }
-    .pill-emerald { color: var(--emerald); background: var(--emerald-bg); border-color: var(--emerald-border); }
-    .pill-violet { color: var(--violet); background: var(--violet-bg); border-color: var(--violet-border); }
+    .pill-sky { color: var(--sky); background: var(--sky-soft); border-color: var(--sky-border); }
+    .pill-amber { color: var(--amber-bright); background: var(--amber-soft); border-color: var(--amber-border); }
+    .pill-emerald { color: var(--emerald-bright); background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .pill-violet { color: var(--violet); background: var(--violet-soft); border-color: var(--violet-border); }
 
+    /* Search */
     .search-wrapper {
       position: relative;
       width: 100%;
@@ -244,30 +420,29 @@
     .search-input {
       width: 100%;
       background: var(--bg-input);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 10px 14px 10px 38px;
-      font-size: 0.875rem;
+      font-family: inherit;
+      font-size: 0.85rem;
       color: var(--text-main);
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .search-input::placeholder {
-      color: var(--text-dim);
-    }
-
+    .search-input::placeholder { color: var(--text-dim); }
     .search-input:focus {
       border-color: var(--sky);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
+    /* Tables */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      background: rgba(2, 6, 23, 0.35);
+      background: rgba(6, 9, 19, 0.45);
       -webkit-overflow-scrolling: touch;
     }
 
@@ -284,40 +459,36 @@
 
     thead {
       background: var(--bg-thead);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     th {
-      padding: 11px 14px;
+      padding: 12px 15px;
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       white-space: nowrap;
     }
 
     th.th-sky { color: var(--sky); }
-    th.th-amber { color: var(--amber); }
-    th.th-emerald { color: var(--emerald); }
+    th.th-amber { color: var(--amber-bright); }
+    th.th-emerald { color: var(--emerald-bright); }
     th.th-violet { color: var(--violet); }
 
     td {
-      padding: 12px 14px;
+      padding: 13px 15px;
       color: var(--text-secondary);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.07);
       vertical-align: middle;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: rgba(30, 41, 59, 0.45);
-    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background 0.15s ease; }
+    tbody tr:hover { background: rgba(30, 41, 59, 0.48); }
 
     .td-empty {
-      padding: 28px 16px;
+      padding: 30px 16px;
       text-align: center;
       color: var(--text-dim);
       font-size: 0.85rem;
@@ -326,11 +497,12 @@
     .nowrap { white-space: nowrap; }
     .fw-600 { font-weight: 600; color: var(--text-main); }
     .text-sky { color: var(--sky); font-weight: 600; }
-    .text-amber { color: var(--amber); font-weight: 600; }
-    .text-emerald { color: var(--emerald); font-weight: 600; }
+    .text-amber { color: var(--amber-bright); font-weight: 600; }
+    .text-emerald { color: var(--emerald-bright); font-weight: 700; }
     .text-violet { color: var(--violet); font-weight: 600; }
     .text-muted { color: var(--text-muted); }
 
+    /* Charts */
     .charts-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -345,76 +517,17 @@
     .chart-box {
       position: relative;
       width: 100%;
-      height: 250px;
+      height: 260px;
     }
 
-    .kpi-grid {
+    /* Totals Bento Grid */
+    .totals-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 18px;
     }
 
-    .kpi-card {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-    }
-
-    .kpi-sky::before { background: linear-gradient(90deg, #38bdf8, #0284c7); }
-    .kpi-violet::before { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
-    .kpi-emerald::before { background: linear-gradient(90deg, #34d399, #059669); }
-    .kpi-amber::before { background: linear-gradient(90deg, #fbbf24, #d97706); }
-
-    .kpi-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .kpi-icon-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-top: 12px;
-      line-height: 1.15;
-    }
-
-    .kpi-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
+    /* Toast */
     .toast-container {
       position: fixed;
       bottom: 20px;
@@ -434,13 +547,14 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.84rem;
+      font-weight: 500;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--sky-border);
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(13, 19, 36, 0.96);
       color: #e0f2fe;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -452,93 +566,162 @@
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.35); }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
 
     @media (min-width: 640px) {
-      .app-container {
-        padding: 24px;
-        gap: 22px;
-      }
-      .glass-card {
-        padding: 22px;
-      }
-      .title {
-        font-size: 1.65rem;
-      }
-      .dt-divider {
-        display: inline-block;
-      }
-      .datetime-pill {
-        justify-content: flex-start;
-      }
+      .app-shell { padding: 24px; gap: 20px; }
+      .surface-card { padding: 22px; }
+      .title { font-size: 1.7rem; }
       .section-header {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
       }
-      .search-wrapper {
-        width: 280px;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-      .chart-box {
-        height: 280px;
-      }
+      .search-wrapper { width: 290px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .chart-box { height: 290px; }
     }
 
     @media (min-width: 1024px) {
-      .app-container {
-        padding: 28px 36px;
-        gap: 24px;
-      }
-      .header {
+      .app-shell { padding: 28px 36px; gap: 22px; }
+      .header-top {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
       }
-      .title {
-        font-size: 1.9rem;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .charts-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .title { font-size: 2rem; }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      .charts-grid { grid-template-columns: repeat(2, 1fr); }
+      .totals-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <div id="toastContainer" class="toast-container"></div>
 
-  <main class="app-container">
-    <header class="glass-card header">
-      <div>
-        <p id="greetingLabel" class="greeting">Good morning, Prof</p>
-        <h1 class="title">PERSONAL NEEDS SPENDING </h1>
-      </div>
-
-      <div class="datetime-pill">
-        <div class="dt-group">
-          <svg class="icon-sm" style="color: var(--sky);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-          </svg>
-          <span id="currentDateLabel" class="dt-date"></span>
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="surface-card header-card">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow-row">
+            <p id="greetingLabel" class="greeting">Good morning, Prof</p>
+            <span id="syncPill" class="sync-pill syncing">
+              <span class="pulse-dot"></span>
+              <span id="syncText">Syncing…</span>
+            </span>
+          </div>
+          <h1 class="title">PERSONAL NEEDS SPENDING</h1>
         </div>
-        <span class="dt-divider"></span>
-        <div class="dt-group">
-          <svg class="icon-sm" style="color: var(--emerald);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span id="currentTimeLabel" class="dt-time font-mono"></span>
+
+        <div class="header-controls">
+          <div class="datetime-pill">
+            <div class="dt-group">
+              <svg class="icon-sm" style="color: var(--sky);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              <span id="currentDateLabel" class="dt-date"></span>
+            </div>
+            <span class="dt-divider"></span>
+            <div class="dt-group">
+              <svg class="icon-sm" style="color: var(--emerald-bright);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="currentTimeLabel" class="dt-time font-mono"></span>
+            </div>
+          </div>
+
+          <button id="refreshBtn" class="refresh-btn" type="button" title="Sync now">
+            <svg id="refreshIcon" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Sync</span>
+          </button>
         </div>
       </div>
     </header>
 
-    <section class="glass-card">
+    <!-- Hero KPI Strip -->
+    <section class="kpi-grid">
+      <div class="surface-card kpi-card kpi-sky">
+        <div class="kpi-top">
+          <p class="kpi-label">Year_Spent (₦)</p>
+          <span class="kpi-icon-box" style="background: var(--sky-soft); color: var(--sky);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiSpent" class="kpi-value font-mono">₦0</p>
+        <p id="kpiYear" class="kpi-sub">Year 2026</p>
+      </div>
+
+      <div class="surface-card kpi-card kpi-violet">
+        <div class="kpi-top">
+          <p class="kpi-label">Total Items</p>
+          <span class="kpi-icon-box" style="background: var(--violet-soft); color: var(--violet);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiItems" class="kpi-value font-mono">0</p>
+        <p id="kpiDays" class="kpi-sub">0 unique days</p>
+      </div>
+
+      <div class="surface-card kpi-card kpi-emerald">
+        <div class="kpi-top">
+          <p class="kpi-label">Weeks / Months Used</p>
+          <span class="kpi-icon-box" style="background: var(--emerald-soft); color: var(--emerald-bright);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiSpan" class="kpi-value font-mono">0w / 0m</p>
+        <p class="kpi-sub">Calendar-accurate</p>
+      </div>
+
+      <div class="surface-card kpi-card kpi-amber">
+        <div class="kpi-top">
+          <p class="kpi-label">Month Range</p>
+          <span class="kpi-icon-box" style="background: var(--amber-soft); color: var(--amber-bright);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiRange" class="kpi-value">—</p>
+        <p class="kpi-sub">Start to End month</p>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="surface-card chart-card">
+        <div class="section-row">
+          <h2 class="section-title">Daily_Spent (₦)</h2>
+          <span class="pill-badge pill-sky font-mono">Daily</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="dailyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="surface-card chart-card">
+        <div class="section-row">
+          <h2 class="section-title">Weekly_Spent (₦) &amp; Monthly_Spent (₦)</h2>
+          <span class="pill-badge pill-emerald font-mono">Summary</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="summaryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expenses Log -->
+    <section class="surface-card">
       <div class="section-header">
         <div class="section-title-group">
           <span class="dot dot-sky"></span>
@@ -568,75 +751,57 @@
       </div>
     </section>
 
-    <section class="charts-grid">
-      <div class="glass-card chart-card">
+    <!-- Daily & Weekly Totals -->
+    <section class="totals-grid">
+      <div class="surface-card">
         <div class="section-row">
-          <h2 class="section-title">Daily_Spent (₦)</h2>
-          <span class="pill-badge pill-sky font-mono">Daily</span>
+          <div class="section-title-group">
+            <span class="dot dot-sky"></span>
+            <h2 class="section-title">Daily Totals</h2>
+          </div>
+          <span class="pill-badge pill-sky font-mono">Daily_Spent (₦)</span>
         </div>
-        <div class="chart-box">
-          <canvas id="dailyChart"></canvas>
+        <div class="table-wrap">
+          <table class="table-summary">
+            <thead>
+              <tr>
+                <th class="th-sky">DATE</th>
+                <th class="th-sky">DAY</th>
+                <th class="th-sky">ITEMS</th>
+                <th class="th-sky">Daily_Spent (₦)</th>
+              </tr>
+            </thead>
+            <tbody id="dailyTotalsBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="glass-card chart-card">
+      <div class="surface-card">
         <div class="section-row">
-          <h2 class="section-title">Weekly_Spent (₦) &amp; Monthly_Spent (₦)</h2>
-          <span class="pill-badge pill-emerald font-mono">Summary</span>
+          <div class="section-title-group">
+            <span class="dot dot-amber"></span>
+            <h2 class="section-title">Weekly Totals</h2>
+          </div>
+          <span class="pill-badge pill-amber font-mono">Weekly_Spent (₦)</span>
         </div>
-        <div class="chart-box">
-          <canvas id="summaryChart"></canvas>
+        <div class="table-wrap">
+          <table class="table-summary">
+            <thead>
+              <tr>
+                <th class="th-amber">START</th>
+                <th class="th-amber">END</th>
+                <th class="th-amber">ITEMS</th>
+                <th class="th-amber">Weekly_Spent (₦)</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyTotalsBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section class="glass-card">
-      <div class="section-row">
-        <div class="section-title-group">
-          <span class="dot dot-sky"></span>
-          <h2 class="section-title">Daily Totals</h2>
-        </div>
-        <span class="pill-badge pill-sky font-mono">Daily_Spent (₦)</span>
-      </div>
-      <div class="table-wrap">
-        <table class="table-summary">
-          <thead>
-            <tr>
-              <th class="th-sky">DATE</th>
-              <th class="th-sky">DAY</th>
-              <th class="th-sky">ITEMS COUNT</th>
-              <th class="th-sky">Daily_Spent (₦)</th>
-            </tr>
-          </thead>
-          <tbody id="dailyTotalsBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="glass-card">
-      <div class="section-row">
-        <div class="section-title-group">
-          <span class="dot dot-amber"></span>
-          <h2 class="section-title">Weekly Totals</h2>
-        </div>
-        <span class="pill-badge pill-amber font-mono">Weekly_Spent (₦)</span>
-      </div>
-      <div class="table-wrap">
-        <table class="table-summary">
-          <thead>
-            <tr>
-              <th class="th-amber">WEEK START</th>
-              <th class="th-amber">WEEK END</th>
-              <th class="th-amber">ITEMS COUNT</th>
-              <th class="th-amber">Weekly_Spent (₦)</th>
-            </tr>
-          </thead>
-          <tbody id="weeklyTotalsBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="glass-card">
+    <!-- Monthly Totals -->
+    <section class="surface-card">
       <div class="section-row">
         <div class="section-title-group">
           <span class="dot dot-emerald"></span>
@@ -659,7 +824,8 @@
       </div>
     </section>
 
-    <section class="glass-card">
+    <!-- Yearly Totals -->
+    <section class="surface-card">
       <div class="section-row">
         <div class="section-title-group">
           <span class="dot dot-violet"></span>
@@ -685,60 +851,6 @@
         </table>
       </div>
     </section>
-
-    <section class="kpi-grid">
-      <div class="glass-card kpi-card kpi-sky">
-        <div class="kpi-top">
-          <p class="kpi-label">Year_Spent (₦)</p>
-          <span class="kpi-icon-box" style="background: var(--sky-bg); color: var(--sky);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiSpent" class="kpi-value font-mono">₦0</p>
-        <p id="kpiYear" class="kpi-sub">Year 2026</p>
-      </div>
-
-      <div class="glass-card kpi-card kpi-violet">
-        <div class="kpi-top">
-          <p class="kpi-label">Total Items</p>
-          <span class="kpi-icon-box" style="background: var(--violet-bg); color: var(--violet);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiItems" class="kpi-value font-mono">0</p>
-        <p id="kpiDays" class="kpi-sub">0 unique days</p>
-      </div>
-
-      <div class="glass-card kpi-card kpi-emerald">
-        <div class="kpi-top">
-          <p class="kpi-label">Weeks / Months Used</p>
-          <span class="kpi-icon-box" style="background: var(--emerald-bg); color: var(--emerald);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiSpan" class="kpi-value font-mono">0w / 0m</p>
-        <p class="kpi-sub">Calendar-accurate</p>
-      </div>
-
-      <div class="glass-card kpi-card kpi-amber">
-        <div class="kpi-top">
-          <p class="kpi-label">Month Range</p>
-          <span class="kpi-icon-box" style="background: var(--amber-bg); color: var(--amber);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiRange" class="kpi-value">—</p>
-        <p class="kpi-sub">Start to End month</p>
-      </div>
-    </section>
   </main>
 
   <script>
@@ -758,6 +870,13 @@
     let hasSyncedOnce = false;
 
     const fmtNaira = (n) => '₦' + Number(n || 0).toLocaleString();
+
+    const setSyncStatus = (state, label) => {
+      const pill = document.getElementById('syncPill');
+      const text = document.getElementById('syncText');
+      pill.className = `sync-pill ${state}`;
+      text.textContent = label;
+    };
 
     const showToast = (msg) => {
       const container = document.getElementById('toastContainer');
@@ -896,6 +1015,13 @@
       `).join('');
     }
 
+    function makeGradient(ctx, topColor, bottomColor) {
+      const grad = ctx.createLinearGradient(0, 0, 0, 290);
+      grad.addColorStop(0, topColor);
+      grad.addColorStop(1, bottomColor);
+      return grad;
+    }
+
     function getChartOptions() {
       return {
         responsive: true,
@@ -903,7 +1029,7 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: 'rgba(15, 23, 42, 0.96)',
+            backgroundColor: 'rgba(9, 14, 28, 0.96)',
             titleColor: '#f8fafc',
             bodyColor: '#38bdf8',
             borderColor: 'rgba(148, 163, 184, 0.25)',
@@ -918,15 +1044,15 @@
         scales: {
           x: {
             grid: { display: false },
-            ticks: { color: '#94a3b8', font: { size: 11 } }
+            ticks: { color: '#94a3b8', font: { size: 11, family: 'Plus Jakarta Sans' } }
           },
           y: {
             beginAtZero: true,
-            grid: { color: 'rgba(148, 163, 184, 0.1)' },
+            grid: { color: 'rgba(148, 163, 184, 0.09)' },
             border: { display: false },
             ticks: {
               color: '#94a3b8',
-              font: { size: 11 },
+              font: { size: 11, family: 'JetBrains Mono' },
               callback: (v) => fmtNaira(v)
             }
           }
@@ -982,17 +1108,17 @@
           datasets: [{
             label: 'Daily_Spent (₦)',
             data: dVals,
-            backgroundColor: '#38bdf8',
-            borderRadius: 8,
+            backgroundColor: makeGradient(dailyCtx, '#38bdf8', 'rgba(56, 189, 248, 0.25)'),
+            borderRadius: 10,
             borderSkipped: false,
-            maxBarThickness: 52
+            maxBarThickness: 54
           }]
         },
         options: getChartOptions()
       });
 
       const summaryCtx = document.getElementById('summaryChart').getContext('2d');
-      const weeklyColors = ['#f59e0b', '#fb7185', '#a78bfa', '#38bdf8'];
+      const weeklyColors = ['#fbbf24', '#fb7185', '#a78bfa', '#38bdf8'];
       const barColors = [...wLabels.map((_, i) => weeklyColors[i % weeklyColors.length]), '#10b981'];
 
       summaryChart = new Chart(summaryCtx, {
@@ -1003,30 +1129,38 @@
             label: 'Spent (₦)',
             data: [...wVals, mTotal],
             backgroundColor: barColors,
-            borderRadius: 8,
+            borderRadius: 10,
             borderSkipped: false,
-            maxBarThickness: 52
+            maxBarThickness: 54
           }]
         },
         options: getChartOptions()
       });
     }
 
-    async function loadFromSheet() {
+    async function loadFromSheet(manual = false) {
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('spin');
+      setSyncStatus('syncing', 'Syncing…');
+
       try {
         const res = await fetch(SHEET_API_URL, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         renderDashboard(data);
-        if (!hasSyncedOnce) {
+        setSyncStatus('', 'Live Sync');
+        if (!hasSyncedOnce || manual) {
           hasSyncedOnce = true;
           showToast('Synced with Google Sheets');
         }
       } catch (err) {
         console.error('Failed to sync sheet:', err);
-        if (!hasSyncedOnce) {
+        setSyncStatus('error', 'Sync Offline');
+        if (!hasSyncedOnce || manual) {
           showToast('Could not sync yet — check Web App access');
         }
+      } finally {
+        icon.classList.remove('spin');
       }
     }
 
@@ -1054,6 +1188,8 @@
       });
     }
 
+    document.getElementById('refreshBtn').addEventListener('click', () => loadFromSheet(true));
+
     document.getElementById('searchInput').addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       if (!q) {
@@ -1068,8 +1204,8 @@
     updateDateTime();
     setInterval(updateDateTime, 1000);
     renderDashboard(initialData);
-    loadFromSheet();
-    setInterval(loadFromSheet, 60000);
+    loadFromSheet(false);
+    setInterval(() => loadFromSheet(false), 60000);
   </script>
 </body>
 </html>
