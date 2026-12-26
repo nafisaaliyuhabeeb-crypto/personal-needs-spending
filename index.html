@@ -89,15 +89,18 @@
       gap: 18px;
     }
 
-    /* Bento / Surface Cards */
     .surface-card {
       position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
       background: var(--bg-surface);
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
-      padding: 18px;
+      padding: 16px;
       box-shadow:
         0 20px 40px -24px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
@@ -108,7 +111,6 @@
       border-color: var(--border-hover);
     }
 
-    /* Header */
     .header-card {
       display: flex;
       flex-direction: column;
@@ -268,7 +270,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Hero KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -338,7 +339,6 @@
       margin-top: 6px;
     }
 
-    /* Section Headers */
     .section-header {
       display: flex;
       flex-direction: column;
@@ -402,7 +402,6 @@
     .pill-emerald { color: var(--emerald-bright); background: var(--emerald-soft); border-color: var(--emerald-border); }
     .pill-violet { color: var(--violet); background: var(--violet-soft); border-color: var(--violet-border); }
 
-    /* Search */
     .search-wrapper {
       position: relative;
       width: 100%;
@@ -436,10 +435,12 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
-    /* Tables */
     .table-wrap {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
+      touch-action: pan-x pan-y;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       background: rgba(6, 9, 19, 0.45);
@@ -450,20 +451,15 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
-    .table-expenses { min-width: 560px; }
-    .table-summary { min-width: 440px; }
-    .table-yearly { min-width: 720px; }
-
-    thead {
-      background: var(--bg-thead);
-      border-bottom: 1px solid var(--border-subtle);
-    }
+    .table-expenses { min-width: 520px; }
+    .table-summary { min-width: 390px; }
+    .table-yearly { min-width: 680px; }
 
     th {
-      padding: 12px 15px;
+      padding: 14px 16px;
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -476,10 +472,15 @@
     th.th-emerald { color: var(--emerald-bright); }
     th.th-violet { color: var(--violet); }
 
+    th.col-gap,
+    td.col-gap {
+      padding-left: 32px;
+    }
+
     td {
-      padding: 13px 15px;
+      padding: 18px 16px;
       color: var(--text-secondary);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       vertical-align: middle;
     }
 
@@ -502,10 +503,9 @@
     .text-violet { color: var(--violet); font-weight: 600; }
     .text-muted { color: var(--text-muted); }
 
-    /* Charts */
     .charts-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
 
@@ -520,14 +520,29 @@
       height: 260px;
     }
 
-    /* Totals Bento Grid */
+    .totals-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
     .totals-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
     }
 
-    /* Toast */
     .toast-container {
       position: fixed;
       bottom: 20px;
@@ -642,61 +657,6 @@
       </div>
     </header>
 
-    <!-- Hero KPI Strip -->
-    <section class="kpi-grid">
-      <div class="surface-card kpi-card kpi-sky">
-        <div class="kpi-top">
-          <p class="kpi-label">Year_Spent (₦)</p>
-          <span class="kpi-icon-box" style="background: var(--sky-soft); color: var(--sky);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiSpent" class="kpi-value font-mono">₦0</p>
-        <p id="kpiYear" class="kpi-sub">Year 2026</p>
-      </div>
-
-      <div class="surface-card kpi-card kpi-violet">
-        <div class="kpi-top">
-          <p class="kpi-label">Total Items</p>
-          <span class="kpi-icon-box" style="background: var(--violet-soft); color: var(--violet);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiItems" class="kpi-value font-mono">0</p>
-        <p id="kpiDays" class="kpi-sub">0 unique days</p>
-      </div>
-
-      <div class="surface-card kpi-card kpi-emerald">
-        <div class="kpi-top">
-          <p class="kpi-label">Weeks / Months Used</p>
-          <span class="kpi-icon-box" style="background: var(--emerald-soft); color: var(--emerald-bright);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiSpan" class="kpi-value font-mono">0w / 0m</p>
-        <p class="kpi-sub">Calendar-accurate</p>
-      </div>
-
-      <div class="surface-card kpi-card kpi-amber">
-        <div class="kpi-top">
-          <p class="kpi-label">Month Range</p>
-          <span class="kpi-icon-box" style="background: var(--amber-soft); color: var(--amber-bright);">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-          </span>
-        </div>
-        <p id="kpiRange" class="kpi-value">—</p>
-        <p class="kpi-sub">Start to End month</p>
-      </div>
-    </section>
-
     <!-- Charts -->
     <section class="charts-grid">
       <div class="surface-card chart-card">
@@ -757,9 +717,9 @@
         <div class="section-row">
           <div class="section-title-group">
             <span class="dot dot-sky"></span>
-            <h2 class="section-title">Daily Totals</h2>
+            <h2 class="section-title">DAILY TOTALS</h2>
           </div>
-          <span class="pill-badge pill-sky font-mono">Daily_Spent (₦)</span>
+          <span class="pill-badge pill-sky font-mono">DAILY_SPENT (₦)</span>
         </div>
         <div class="table-wrap">
           <table class="table-summary">
@@ -768,7 +728,7 @@
                 <th class="th-sky">DATE</th>
                 <th class="th-sky">DAY</th>
                 <th class="th-sky">ITEMS</th>
-                <th class="th-sky">Daily_Spent (₦)</th>
+                <th class="th-sky col-gap">DAILY_SPENT (₦)</th>
               </tr>
             </thead>
             <tbody id="dailyTotalsBody"></tbody>
@@ -780,9 +740,9 @@
         <div class="section-row">
           <div class="section-title-group">
             <span class="dot dot-amber"></span>
-            <h2 class="section-title">Weekly Totals</h2>
+            <h2 class="section-title">WEEKLY TOTALS</h2>
           </div>
-          <span class="pill-badge pill-amber font-mono">Weekly_Spent (₦)</span>
+          <span class="pill-badge pill-amber font-mono">WEEKLY_SPENT (₦)</span>
         </div>
         <div class="table-wrap">
           <table class="table-summary">
@@ -791,7 +751,7 @@
                 <th class="th-amber">START</th>
                 <th class="th-amber">END</th>
                 <th class="th-amber">ITEMS</th>
-                <th class="th-amber">Weekly_Spent (₦)</th>
+                <th class="th-amber col-gap">WEEKLY_SPENT (₦)</th>
               </tr>
             </thead>
             <tbody id="weeklyTotalsBody"></tbody>
@@ -805,9 +765,9 @@
       <div class="section-row">
         <div class="section-title-group">
           <span class="dot dot-emerald"></span>
-          <h2 class="section-title">Monthly Totals</h2>
+          <h2 class="section-title">MONTHLY TOTALS</h2>
         </div>
-        <span class="pill-badge pill-emerald font-mono">Monthly_Spent (₦)</span>
+        <span class="pill-badge pill-emerald font-mono">MONTHLY_SPENT (₦)</span>
       </div>
       <div class="table-wrap">
         <table class="table-summary">
@@ -816,7 +776,7 @@
               <th class="th-emerald">MONTH</th>
               <th class="th-emerald">DAYS</th>
               <th class="th-emerald">ITEMS COUNT</th>
-              <th class="th-emerald">Monthly_Spent (₦)</th>
+              <th class="th-emerald col-gap">MONTHLY_SPENT (₦)</th>
             </tr>
           </thead>
           <tbody id="monthlyTotalsBody"></tbody>
@@ -829,9 +789,9 @@
       <div class="section-row">
         <div class="section-title-group">
           <span class="dot dot-violet"></span>
-          <h2 class="section-title">Yearly Totals</h2>
+          <h2 class="section-title">YEARLY TOTALS</h2>
         </div>
-        <span class="pill-badge pill-violet font-mono">Year_Spent (₦)</span>
+        <span class="pill-badge pill-violet font-mono">YEAR_SPENT (₦)</span>
       </div>
       <div class="table-wrap">
         <table class="table-yearly">
@@ -844,11 +804,66 @@
               <th class="th-violet">MONTH START</th>
               <th class="th-violet">MONTH END</th>
               <th class="th-violet">TOTAL ITEMS</th>
-              <th class="th-violet">Year_Spent (₦)</th>
+              <th class="th-violet col-gap">YEAR_SPENT (₦)</th>
             </tr>
           </thead>
           <tbody id="yearlyTotalsBody"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- Year KPI Summary (At Last) -->
+    <section class="kpi-grid">
+      <div class="surface-card kpi-card kpi-sky">
+        <div class="kpi-top">
+          <p class="kpi-label">Year_Spent (₦)</p>
+          <span class="kpi-icon-box" style="background: var(--sky-soft); color: var(--sky);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiSpent" class="kpi-value font-mono">₦0</p>
+        <p id="kpiYear" class="kpi-sub">Year 2026</p>
+      </div>
+
+      <div class="surface-card kpi-card kpi-violet">
+        <div class="kpi-top">
+          <p class="kpi-label">Total Items</p>
+          <span class="kpi-icon-box" style="background: var(--violet-soft); color: var(--violet);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiItems" class="kpi-value font-mono">0</p>
+        <p id="kpiDays" class="kpi-sub">0 unique days</p>
+      </div>
+
+      <div class="surface-card kpi-card kpi-emerald">
+        <div class="kpi-top">
+          <p class="kpi-label">Weeks / Months Used</p>
+          <span class="kpi-icon-box" style="background: var(--emerald-soft); color: var(--emerald-bright);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiSpan" class="kpi-value font-mono">0w / 0m</p>
+        <p class="kpi-sub">Calendar-accurate</p>
+      </div>
+
+      <div class="surface-card kpi-card kpi-amber">
+        <div class="kpi-top">
+          <p class="kpi-label">Month Range</p>
+          <span class="kpi-icon-box" style="background: var(--amber-soft); color: var(--amber-bright);">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </span>
+        </div>
+        <p id="kpiRange" class="kpi-value">—</p>
+        <p class="kpi-sub">Start to End month</p>
       </div>
     </section>
   </main>
@@ -868,6 +883,25 @@
     let summaryChart = null;
     let currentExpenses = [];
     let hasSyncedOnce = false;
+    let isSyncing = false;
+    const CACHE_KEY = 'pns_dashboard_cache_v2';
+
+    const MONTH_FULL = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const formatMonthFull = (val) => {
+      if (!val) return 'Month';
+      const s = String(val).trim();
+      const isoMatch = s.match(/^(\d{4})-(\d{1,2})/);
+      if (isoMatch) {
+        const year = isoMatch[1];
+        const idx = parseInt(isoMatch[2], 10) - 1;
+        if (idx >= 0 && idx < 12) return `${MONTH_FULL[idx]} ${year}`;
+      }
+      return s;
+    };
 
     const fmtNaira = (n) => '₦' + Number(n || 0).toLocaleString();
 
@@ -957,8 +991,8 @@
         <tr>
           <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['DATE']))}</td>
           <td class="nowrap">${escapeHtml(pickValue(r, ['DAY']))}</td>
-          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'TOTAL ITEMS'], 0))}</td>
-          <td class="nowrap font-mono text-sky">${fmtNaira(pickAmount(r, ['Daily_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'ITEMS', 'TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-sky col-gap">${fmtNaira(pickAmount(r, ['DAILY_SPENT (₦)', 'Daily_Spent (₦)', 'DAILY SPENT', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -971,10 +1005,10 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['WEEK START']))}</td>
-          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['WEEK END']))}</td>
-          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'TOTAL ITEMS'], 0))}</td>
-          <td class="nowrap font-mono text-amber">${fmtNaira(pickAmount(r, ['Weekly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
+          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['WEEK START', 'START']))}</td>
+          <td class="nowrap font-mono text-muted">${escapeHtml(pickValue(r, ['WEEK END', 'END']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'ITEMS', 'TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-amber col-gap">${fmtNaira(pickAmount(r, ['WEEKLY_SPENT (₦)', 'Weekly_Spent (₦)', 'WEEKLY SPENT', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -987,10 +1021,10 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="nowrap fw-600">${escapeHtml(pickValue(r, ['MONTH']))}</td>
+          <td class="nowrap fw-600">${escapeHtml(formatMonthFull(pickValue(r, ['MONTH'])))}</td>
           <td class="font-mono">${escapeHtml(pickValue(r, ['DAYS'], 0))}</td>
-          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'TOTAL ITEMS'], 0))}</td>
-          <td class="nowrap font-mono text-emerald">${fmtNaira(pickAmount(r, ['Monthly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
+          <td class="font-mono">${escapeHtml(pickValue(r, ['ITEMS COUNT', 'ITEMS', 'TOTAL ITEMS'], 0))}</td>
+          <td class="nowrap font-mono text-emerald col-gap">${fmtNaira(pickAmount(r, ['MONTHLY_SPENT (₦)', 'Monthly_Spent (₦)', 'MONTHLY SPENT', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -1010,7 +1044,7 @@
           <td class="nowrap">${escapeHtml(pickValue(r, ['MONTH START'], '—'))}</td>
           <td class="nowrap">${escapeHtml(pickValue(r, ['MONTH END'], '—'))}</td>
           <td class="font-mono">${escapeHtml(pickValue(r, ['TOTAL ITEMS'], 0))}</td>
-          <td class="nowrap font-mono text-violet">${fmtNaira(pickAmount(r, ['Year_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']))}</td>
+          <td class="nowrap font-mono text-violet col-gap">${fmtNaira(pickAmount(r, ['YEAR_SPENT (₦)', 'Year_Spent (₦)', 'YEAR SPENT', 'TOTAL SPENT', 'AMOUNT']))}</td>
         </tr>
       `).join('');
     }
@@ -1026,6 +1060,10 @@
       return {
         responsive: true,
         maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -1063,7 +1101,7 @@
     function renderDashboard(data) {
       const safeData = data || initialData;
       const yt = (safeData.yearTotal && safeData.yearTotal[0]) || {};
-      const yearSpent = pickAmount(yt, ['Year_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']);
+      const yearSpent = pickAmount(yt, ['YEAR_SPENT (₦)', 'Year_Spent (₦)', 'YEAR SPENT', 'TOTAL SPENT', 'AMOUNT']);
       const currentYear = new Date().getFullYear();
 
       const yearVal = pickValue(yt, ['YEAR'], currentYear);
@@ -1078,8 +1116,8 @@
       document.getElementById('kpiDays').textContent = `${totalDays} unique days`;
       document.getElementById('kpiSpan').textContent = `${totalWeeks}w / ${totalMonths}m`;
 
-      const startMonth = String(pickValue(yt, ['MONTH START'], '')).slice(0, 3);
-      const endMonth = String(pickValue(yt, ['MONTH END'], '')).slice(0, 3);
+      const startMonth = String(pickValue(yt, ['MONTH START'], '')).trim();
+      const endMonth = String(pickValue(yt, ['MONTH END'], '')).trim();
       document.getElementById('kpiRange').textContent = startMonth && endMonth ? `${startMonth} → ${endMonth}` : '—';
 
       currentExpenses = safeData.expenses || [];
@@ -1092,10 +1130,12 @@
       if (typeof Chart === 'undefined') return;
 
       const dLabels = (safeData.dailyTotals || []).map(r => `${pickValue(r, ['DATE'])} (${String(pickValue(r, ['DAY'])).slice(0, 3)})`);
-      const dVals = (safeData.dailyTotals || []).map(r => pickAmount(r, ['Daily_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']));
-      const wLabels = (safeData.weeklyTotals || []).map(r => `${pickValue(r, ['WEEK START'])}–${pickValue(r, ['WEEK END'])}`);
-      const wVals = (safeData.weeklyTotals || []).map(r => pickAmount(r, ['Weekly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']));
-      const mTotal = (safeData.monthlyTotals || []).reduce((acc, r) => acc + pickAmount(r, ['Monthly_Spent (₦)', 'TOTAL SPENT', 'AMOUNT']), 0);
+      const dVals = (safeData.dailyTotals || []).map(r => pickAmount(r, ['DAILY_SPENT (₦)', 'Daily_Spent (₦)', 'DAILY SPENT', 'TOTAL SPENT', 'AMOUNT']));
+      const wLabels = (safeData.weeklyTotals || []).map(r => `${pickValue(r, ['WEEK START', 'START'])}–${pickValue(r, ['WEEK END', 'END'])}`);
+      const wVals = (safeData.weeklyTotals || []).map(r => pickAmount(r, ['WEEKLY_SPENT (₦)', 'Weekly_Spent (₦)', 'WEEKLY SPENT', 'TOTAL SPENT', 'AMOUNT']));
+      const mRows = safeData.monthlyTotals || [];
+      const mLabels = mRows.map(r => formatMonthFull(pickValue(r, ['MONTH'], '')));
+      const mVals = mRows.map(r => pickAmount(r, ['MONTHLY_SPENT (₦)', 'Monthly_Spent (₦)', 'MONTHLY SPENT', 'TOTAL SPENT', 'AMOUNT']));
 
       if (dailyChart) dailyChart.destroy();
       if (summaryChart) summaryChart.destroy();
@@ -1119,15 +1159,18 @@
 
       const summaryCtx = document.getElementById('summaryChart').getContext('2d');
       const weeklyColors = ['#fbbf24', '#fb7185', '#a78bfa', '#38bdf8'];
-      const barColors = [...wLabels.map((_, i) => weeklyColors[i % weeklyColors.length]), '#10b981'];
+      const barColors = [
+        ...wLabels.map((_, i) => weeklyColors[i % weeklyColors.length]),
+        ...mLabels.map(() => '#10b981')
+      ];
 
       summaryChart = new Chart(summaryCtx, {
         type: 'bar',
         data: {
-          labels: [...wLabels, 'Monthly_Spent (₦)'],
+          labels: [...wLabels, ...mLabels],
           datasets: [{
             label: 'Spent (₦)',
-            data: [...wVals, mTotal],
+            data: [...wVals, ...mVals],
             backgroundColor: barColors,
             borderRadius: 10,
             borderSkipped: false,
@@ -1139,6 +1182,8 @@
     }
 
     async function loadFromSheet(manual = false) {
+      if (isSyncing) return;
+      isSyncing = true;
       const icon = document.getElementById('refreshIcon');
       icon.classList.add('spin');
       setSyncStatus('syncing', 'Syncing…');
@@ -1147,6 +1192,9 @@
         const res = await fetch(SHEET_API_URL, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+        } catch (e) {}
         renderDashboard(data);
         setSyncStatus('', 'Live Sync');
         if (!hasSyncedOnce || manual) {
@@ -1161,6 +1209,7 @@
         }
       } finally {
         icon.classList.remove('spin');
+        isSyncing = false;
       }
     }
 
@@ -1203,7 +1252,12 @@
 
     updateDateTime();
     setInterval(updateDateTime, 1000);
-    renderDashboard(initialData);
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      renderDashboard(cached ? JSON.parse(cached) : initialData);
+    } catch (e) {
+      renderDashboard(initialData);
+    }
     loadFromSheet(false);
     setInterval(() => loadFromSheet(false), 60000);
   </script>
