@@ -763,6 +763,8 @@
   </main>
 
   <script>
+    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxh1VCPOPpUQPd3Rf0QRuvxTaBnDrMdl4bMro0jAt5apDrWFghjjn5gqWcD_Yw9C8Hg/exec';
+
     const initialData = {
       yearTotal: [],
       dailyTotals: [],
@@ -774,8 +776,22 @@
     let dailyChart = null;
     let summaryChart = null;
     let currentExpenses = [];
+    let hasSyncedOnce = false;
 
     const fmtNaira = (n) => '₦' + Number(n || 0).toLocaleString();
+
+    const showToast = (msg) => {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    };
 
     const pickAmount = (row, keys) => {
       if (!row || typeof row !== 'object') return 0;
@@ -998,6 +1014,24 @@
       });
     }
 
+    async function loadFromSheet() {
+      try {
+        const res = await fetch(SHEET_API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderDashboard(data);
+        if (!hasSyncedOnce) {
+          hasSyncedOnce = true;
+          showToast('Synced with Google Sheets');
+        }
+      } catch (err) {
+        console.error('Failed to sync sheet:', err);
+        if (!hasSyncedOnce) {
+          showToast('Could not sync yet — check Web App access');
+        }
+      }
+    }
+
     function updateDateTime() {
       const now = new Date();
       const hour = now.getHours();
@@ -1036,6 +1070,8 @@
     updateDateTime();
     setInterval(updateDateTime, 1000);
     renderDashboard(initialData);
+    loadFromSheet();
+    setInterval(loadFromSheet, 60000);
   </script>
 </body>
 </html>
